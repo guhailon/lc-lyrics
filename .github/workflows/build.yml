@@ -1,7 +1,7 @@
-# LC歌词 v0.2.0 云端编译：不签名导出（archive），LC 自己重签。
+# LC歌词 v0.3.0 云端编译：不签名导出（archive），LC 自己重签。
 # 做法照 LCProbe 的 build.yml，单 target。
-# 推代码就自动跑；跑完在该次运行的 Artifacts 里下载 LCLyrics-0.2.0.ipa
-# 与 LCLyrics-0.2.0-dSYM.zip。
+# 推代码就自动跑；跑完在该次运行的 Artifacts 里下载 LCLyrics-0.3.0.ipa
+# 与 LCLyrics-0.3.0-dSYM.zip。
 name: Build
 
 on:
@@ -30,7 +30,7 @@ jobs:
             find . -name '*.entitlements'
             exit 1
           fi
-          if grep -rn '"0.2.0"' --include='*.swift' LCLyrics/; then
+          if grep -rn '"0.3.0"' --include='*.swift' LCLyrics/; then
             echo "FAIL: hardcoded version string found in Swift source"
             exit 1
           fi
@@ -58,32 +58,32 @@ jobs:
 
       - name: Package IPA
         run: |
-          rm -rf Payload LCLyrics-0.2.0.ipa
+          rm -rf Payload LCLyrics-0.3.0.ipa
           mkdir Payload
           cp -r build/LCLyrics.xcarchive/Products/Applications/LCLyrics.app Payload/
-          zip -qr LCLyrics-0.2.0.ipa Payload
+          zip -qr LCLyrics-0.3.0.ipa Payload
           rm -rf Payload
-          ls -la LCLyrics-0.2.0.ipa
-          unzip -l LCLyrics-0.2.0.ipa
+          ls -la LCLyrics-0.3.0.ipa
+          unzip -l LCLyrics-0.3.0.ipa
 
       - name: Package dSYM
         # archive 是 dwarf-with-dsym，xcarchive/dSYMs 里有 App 的 dSYM；
         # ls 先验 dSYMs 在不在——没有就是构建配置被动过，这一步要响亮地失败。
         run: |
           ls -la build/LCLyrics.xcarchive/dSYMs/
-          rm -f LCLyrics-0.2.0-dSYM.zip
-          zip -qr LCLyrics-0.2.0-dSYM.zip build/LCLyrics.xcarchive/dSYMs
-          ls -la LCLyrics-0.2.0-dSYM.zip
-          unzip -l LCLyrics-0.2.0-dSYM.zip
+          rm -f LCLyrics-0.3.0-dSYM.zip
+          zip -qr LCLyrics-0.3.0-dSYM.zip build/LCLyrics.xcarchive/dSYMs
+          ls -la LCLyrics-0.3.0-dSYM.zip
+          unzip -l LCLyrics-0.3.0-dSYM.zip
 
       - name: Upload LCLyrics IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LCLyrics-0.2.0
-          path: LCLyrics-0.2.0.ipa
+          name: LCLyrics-0.3.0
+          path: LCLyrics-0.3.0.ipa
 
       - name: Upload LCLyrics dSYM artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LCLyrics-0.2.0-dSYM
-          path: LCLyrics-0.2.0-dSYM.zip
+          name: LCLyrics-0.3.0-dSYM
+          path: LCLyrics-0.3.0-dSYM.zip

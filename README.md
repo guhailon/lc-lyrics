@@ -1,12 +1,12 @@
 # LC歌词
 
-在 LiveContainer 里跟 Apple Music 的歌词 App。版本 0.2.0（build 1）。
+在 LiveContainer 里跟 Apple Music 的歌词 App。版本 0.3.0（build 2）。不需要激活码，打开就能用。
 
 ## 能做什么
 
 - **Apple Music 跟随**：只用公开接口 `MPMusicPlayerController.systemMusicPlayer`，每 1 秒轮询，显示歌名 / 歌手 / 专辑 / 播放状态 / 进度条。
 - **LRCLIB 歌词**：按歌名 + 歌手 + 专辑 + 时长先精确取词（`/api/get`），404 再退到搜索（`/api/search`）；同步歌词按进度跟当前行并高亮，没有同步歌词就显示纯文本，都没有就显示暂无歌词，不编。
-- **应用内浮窗**：独立 `UIWindow`，可拖动，显示当前歌词行 + 歌名，可开关。
+- **应用内浮窗**：独立 `UIWindow`，可拖动，巨魔药丸样式（深色胶囊、左端 ♪ 徽标、当前歌词行 + 歌名歌手），可开关。
 
 ## 诚实说明（设备实测结论）
 
@@ -19,7 +19,7 @@
 
 ## 安装
 
-1. 在 LiveContainer 里以 Guest 身份导入 `LCLyrics-0.2.0.ipa`。
+1. 在 LiveContainer 里以 Guest 身份导入 `LCLyrics-0.3.0.ipa`。
 2. 打开 App，在 Apple Music 里播放一首歌，歌词自动跟随。
 3. 首次使用会请求媒体资料库权限（`NSAppleMusicUsageDescription`）。
 

@@ -28,7 +28,8 @@ final class FloatingWindowManager: ObservableObject {
         if window == nil {
             let w = UIWindow(windowScene: scene)
             let width = min(scene.screen.bounds.width - 24, 500)
-            w.frame = CGRect(x: 12, y: 64, width: width, height: 76)
+            // 0.3.0 药丸样式：胶囊高 60pt，圆角由 Capsule() 画满，比旧 76pt 矩形更矮、更不挡歌词列表。
+            w.frame = CGRect(x: 12, y: 64, width: width, height: 60)
             w.windowLevel = UIWindow.Level(
                 rawValue: UIWindow.Level.statusBar.rawValue + 1
             )
@@ -66,26 +67,36 @@ final class FloatingWindowManager: ObservableObject {
     }
 }
 
-/// 浮窗内容：当前歌词行 + 歌名。
+/// 浮窗内容：巨魔药丸样式——深色胶囊，左端 ♪ 徽标，当前歌词行 + 歌名歌手。
+/// 只借样式：内容层级与旧版相同（歌词行大字、歌名小字），不搬巨魔版的守护进程与注入。
 struct FloatingLyricsView: View {
     @ObservedObject var engine: PlaybackEngine
     @ObservedObject var manager: FloatingWindowManager
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(engine.hasTrack ? (engine.currentLyricText.isEmpty ? "♪" : engine.currentLyricText) : "未在播放")
-                .font(.headline)
-                .lineLimit(1)
+        HStack(spacing: 10) {
+            Text("♪")
+                .font(.system(size: 20, weight: .bold))
                 .foregroundColor(.white)
-            Text(engine.hasTrack ? "\(engine.title) — \(engine.artist)" : "LC歌词 · Apple Music 跟随")
-                .font(.caption)
-                .lineLimit(1)
-                .foregroundColor(.white.opacity(0.75))
+                .frame(width: 36, height: 36)
+                .background(Color.white.opacity(0.18))
+                .clipShape(Circle())
+            VStack(alignment: .leading, spacing: 2) {
+                Text(engine.hasTrack ? (engine.currentLyricText.isEmpty ? "♪" : engine.currentLyricText) : "未在播放")
+                    .font(.headline)
+                    .lineLimit(1)
+                    .foregroundColor(.white)
+                Text(engine.hasTrack ? "\(engine.title) — \(engine.artist)" : "LC歌词 · Apple Music 跟随")
+                    .font(.caption)
+                    .lineLimit(1)
+                    .foregroundColor(.white.opacity(0.75))
+            }
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 10)
+        .padding(.vertical, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.black.opacity(0.72))
-        .cornerRadius(12)
+        .background(Color.black.opacity(0.78))
+        .clipShape(Capsule())
+        .overlay(Capsule().stroke(Color.white.opacity(0.15), lineWidth: 1))
     }
 }
